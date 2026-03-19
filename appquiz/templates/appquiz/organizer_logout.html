@@ -1,0 +1,8 @@
+{% extends 'appquiz/base.html' %}
+{% block title %}Logout{% endblock %}
+{% block content %}
+<div class="center-text">
+  <h2>You have been logged out.</h2>
+  <a href="{% url 'organizer_login' %}" class="btn">Login Again</a>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'appquiz/base.html' %}
+{% block title %}Quiz Review{% endblock %}
+{% block content %}
+<h2>Review - {{ quiz.title }}</h2>
+<p>Score: {{ attempt.score }}%</p>
+{% for r in review_data %}
+  <div class="review q-{{ forloop.counter }}">
+    <p><strong>{{ forloop.counter }}.</strong> {{ r.question.text }}</p>
+    <p>Your answer: {{ r.submitted }}</p>
+    <p>{% if r.is_correct %}<strong>Correct</strong>{% else %}<strong>Incorrect</strong> (Correct: {{ r.question.correct_answer }}){% endif %}</p>
+  </div>
+{% endfor %}
+{% endblock %}

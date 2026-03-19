@@ -1,0 +1,136 @@
+{% extends 'appquiz/base.html' %}
+{% block title %}Available Quizzes{% endblock %}
+{% block content %}
+
+<div class="quiz-container">
+    <h2 class="quiz-heading">Available Quizzes</h2>
+
+    <!-- Search Bar -->
+
+    <!-- Quizzes List -->
+    {% if quizzes %}
+        <div class="quiz-list">
+            {% for quiz in quizzes %}
+                <div class="quiz-card">
+                    <h3>{{ quiz.title }}</h3>
+                    <p>{{ quiz.description|default:"No description available." }}</p><br><br>
+                    <a href="{% url 'quiz_detail' quiz.id %}" class="btn">View</a>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="no-results">No quizzes available.</p>
+    {% endif %}
+</div>
+
+<style>
+    .quiz-container {
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        color: #fff;
+        padding: 40px;
+        min-height: 100vh;
+        font-family: "Poppins", sans-serif;
+    }
+
+    .quiz-heading {
+        text-align: center;
+        font-size: 2rem;
+        margin-bottom: 20px;
+        font-weight: 600;
+        color: #fff;
+    }
+
+    .search-form {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .search-input {
+        width: 60%;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 25px;
+        outline: none;
+        background: #1e2a31;
+        color: #fff;
+        font-size: 1rem;
+        transition: 0.3s;
+    }
+
+    .search-input:focus {
+        background: #263b47;
+        box-shadow: 0 0 5px #4fc3f7;
+    }
+
+    .search-btn {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 25px;
+        background: #4fc3f7;
+        color: #0f2027;
+        font-weight: 600;
+        margin-left: 10px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .search-btn:hover {
+        background: #00bcd4;
+        transform: scale(1.05);
+    }
+
+    .quiz-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+    }
+
+    .quiz-card {
+        background: #1b2a33;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        transition: 0.3s;
+    }
+
+    .quiz-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 20px rgba(79, 195, 247, 0.3);
+    }
+
+    .quiz-card h3 {
+        margin-bottom: 10px;
+        font-size: 1.3rem;
+        color: #4fc3f7;
+    }
+
+    .quiz-card p {
+        color: #ccc;
+        font-size: 0.95rem;
+        margin-bottom: 15px;
+    }
+
+    .quiz-btn {
+        display: inline-block;
+        background: #4fc3f7;
+        color: #0f2027;
+        padding: 8px 15px;
+        border-radius: 20px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .quiz-btn:hover {
+        background: #00bcd4;
+    }
+
+    .no-results {
+        text-align: center;
+        color: #ccc;
+        margin-top: 30px;
+        font-size: 1.1rem;
+    }
+</style>
+
+{% endblock %}

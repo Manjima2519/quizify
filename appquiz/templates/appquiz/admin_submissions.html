@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Submissions</title>
+    <style>
+        body { background:#0a0f24; color:white; font-family:Arial; }
+        h2 { text-align:center; margin:20px; color:#4cc9f0; }
+
+        table {
+            width:90%;
+            margin:auto;
+            background:#12172b;
+            border-radius:10px;
+            border-collapse:collapse;
+        }
+
+        th, td {
+            padding:12px;
+            text-align:center;
+            border-bottom:1px solid #1f2a44;
+        }
+
+        th { background:#1b2746; }
+                .btn-back {
+            background: #333;  
+            color: #fff; 
+            padding: 8px 16px;   
+            border-radius: 8px; 
+            text-decoration: none;
+        }
+        .btn-back:hover {
+            background: #000;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>All Submissions</h2>
+
+<table>
+    <tr>
+        <th>User</th>
+        <th>Quiz</th>
+        <th>Score</th>
+        <th>Submitted At</th>
+    </tr>
+
+    {% for s in submissions %}
+    <tr>
+        <td>{{ s.user.username }}</td>
+        <td>{{ s.quiz.title }}</td>
+        <td>{{ s.score }}</td>
+        <td>{{ s.submitted_at }}</td>
+    </tr>
+    {% endfor %}
+</table>
+<div style="margin: 10px 0;">
+    <a href="{% url 'admin_dashboard' %}" class="btn-back">
+         Back to Dashboard
+    </a>
+</div>
+
+</body>
+</html>
+

@@ -1,0 +1,46 @@
+{% extends 'appquiz/base.html' %}
+{% block title %}User Dashboard{% endblock %}
+
+{% block content %}
+<h2>Welcome, {{ user.username }}</h2>
+
+<h2 class="section-title">Available Quizzes</h2>
+
+<div class="quiz-list">
+  
+  {% for quiz in quizzes %}
+  <div class="quiz-card">
+
+      <h3 class="quiz-title">{{ quiz.title }}</h3>
+
+      {% if quiz.description %}
+      <p class="quiz-desc">{{ quiz.description }}</p>
+      {% else %}
+      <p class="quiz-desc">Attempt this quiz</p>
+      {% endif %}
+      
+
+      <a href="{% url 'quiz_detail' quiz.id %}" class="attempt-btn">Attempt Quiz</a>
+  </div>
+  {% empty %}
+      <p style="color:#ccc;">No quizzes available.</p>
+  {% endfor %}
+
+</div>
+
+
+<hr>
+
+<h3>Your Previous Attempts</h3>
+<div class="dashboard-container">
+  {% for attempt in attempts %}
+  <div class="dashboard-card">
+    <h4>{{ attempt.quiz.title }}</h4>
+    <p>Score: {{ attempt.score }}%</p>
+    <a href="{% url 'view_result' attempt.id %}" class="btn">View Result</a>
+  </div>
+  {% empty %}
+  <p>No attempts yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

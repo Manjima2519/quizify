@@ -1,0 +1,74 @@
+{% extends "appquiz/base.html" %}
+{% block title %}Quiz Result{% endblock %}
+
+{% block content %}
+
+<style>
+.result-card {
+    background: #0a0f24;
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    width: 80%;
+    margin: auto;
+}
+
+.correct {
+    background: #0f5132;
+    border-left: 6px solid #198754;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.wrong {
+    background: #842029;
+    border-left: 6px solid #dc3545;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.option {
+    margin-left: 20px;
+}
+</style>
+
+<div class="result-card">
+    <h2>{{ attempt.quiz.title }} – Result</h2>
+    <h3>Your Score: {{ score }}%</h3>
+    <hr><br>
+
+    {% for r in results %}
+        <div class="{% if r.selected == r.correct %}correct{% else %}wrong{% endif %}">
+            <p><strong>Q{{ forloop.counter }}. {{ r.question }}</strong></p>
+
+            <ul>
+                {% for opt in r.options %}
+                    <li class="option"
+                     {% if forloop.counter == r.correct %}
+                        style="color:#00ff88; font-weight:bold;"
+                     {% elif forloop.counter == r.selected %}
+                       style="color:#ff6363; font-weight:bold;"
+                     {% endif %}>
+
+                        {{ opt }}
+
+                        {% if forloop.counter == r.correct %}
+                            ✔ Correct Answer
+                        {% endif %}
+
+                        {% if forloop.counter == r.selected and r.selected != r.correct %}
+                            ✘ Your Answer
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endfor %}
+
+    <br>
+    <a href="{% url 'user_dashboard' %}" class="btn btn-primary">Back to Dashboard</a>
+</div>
+
+{% endblock %}

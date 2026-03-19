@@ -1,0 +1,14 @@
+{% extends 'appquiz/base.html' %}
+{% block content %}
+<h2>Manage Quizzes</h2>
+<ul>
+{% for quiz in quizzes %}
+  <li>{{ quiz.title }} - 
+  <a href="{% url 'edit_quiz' quiz.id %}">Edit</a> |
+  <a href="{% url 'delete_quiz' quiz.id %}">Delete</a> |
+  <a href="{% url 'add_question' quiz.id %}">Add Question</a> |
+  <a href="{% url 'view_questions' quiz.id %}">View Questions</a>
+  </li>
+{% endfor %}
+</ul>
+{% endblock %}

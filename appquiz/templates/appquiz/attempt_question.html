@@ -1,0 +1,55 @@
+{% extends "appquiz/base.html" %}
+{% block content %}
+
+<div class="quiz-container">
+
+<h2>{{ quiz.title }}</h2>
+
+<div id="timer" style="font-size:20px; font-weight:bold; color:red;">
+    Time Left: <span id="time">{{ remaining_time }}</span>s
+</div>
+
+<hr>
+
+<h3>Question {{ index }} of {{ total }}</h3>
+
+<p style="font-size:18px;">{{ question.question_text }}</p>
+
+<form method="POST">
+    {% csrf_token %}
+
+    {% for opt in question.options %}
+        <label>
+            <input type="radio" name="answer" value="{{ forloop.counter }}" required>
+            {{ opt }}
+        </label><br>
+    {% endfor %}
+
+    <br>
+    <button class="btn btn-primary">Submit Answer →</button>
+</form>
+
+</div>
+
+<script>
+// ----- TIMER FIX -----
+let timeLeft = Number("{{ remaining_time }}");
+
+if (isNaN(timeLeft) || timeLeft <= 0) {
+    timeLeft = 1;  // ensure timer starts
+}
+
+document.getElementById("time").innerText = timeLeft;
+
+let timer = setInterval(() => {
+    timeLeft--;
+    document.getElementById("time").innerText = timeLeft;
+
+    if (timeLeft <= 0) {
+        clearInterval(timer);
+        window.location.href = "{% url 'quiz_finish' quiz.id %}";
+    }
+}, 1000);
+</script>
+
+{% endblock %}

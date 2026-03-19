@@ -1,0 +1,13 @@
+{% extends 'appquiz/base.html' %}
+{% block title %}Delete Question{% endblock %}
+{% block content %}
+<div class="confirm-container">
+  <h2>Delete Question</h2>
+  <p>{{ question.question_text }}</p>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" class="danger">Delete</button>
+    <a href="{% url 'organizer_dashboard' %}" class="btn">Cancel</a>
+  </form>
+</div>
+{% endblock %}

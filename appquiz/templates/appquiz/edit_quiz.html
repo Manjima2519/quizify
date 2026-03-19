@@ -1,0 +1,174 @@
+{% extends 'appquiz/base.html' %}
+{% block title %}Edit Quiz{% endblock %}
+
+{% block content %}
+<div class="editquiz-container">
+  <div class="form-card">
+    <h1 class="form-title">🛠 Edit Quiz</h1>
+    <p class="form-subtitle">Modify your quiz details below</p>
+
+    <form method="POST" class="quiz-form">
+      {% csrf_token %}
+      <div class="form-group">
+        <label for="title">Quiz Title</label>
+        <input 
+          type="text" 
+          id="title" 
+          name="title" 
+          value="{{ quiz.title }}" 
+          required 
+          placeholder="Enter quiz title" 
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea 
+          id="description" 
+          name="description" 
+          rows="4" 
+          placeholder="Enter quiz description"
+        >{{ quiz.description }}</textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="category">Category</label>
+        <input 
+          type="text" 
+          id="category" 
+          name="category" 
+          value="{{ quiz.category }}" 
+          placeholder="e.g. Science, Sports, GK" 
+        />
+      </div>
+
+      <div class="form-buttons">
+        <button type="submit" class="btn-update">💾 Update Quiz</button>
+        <a href="{% url 'organizer_dashboard' %}" class="btn-back">⬅️ Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<style>
+body {
+  background: linear-gradient(135deg, #0f172a, #1e293b, #0f2027);
+  font-family: 'Poppins', sans-serif;
+  color: #fff;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+/* 🔹 Center the form */
+.editquiz-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+}
+
+/* 🔹 Glassy card design */
+.form-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(15px);
+  padding: 40px;
+  border-radius: 20px;
+  max-width: 600px;
+  width: 100%;
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.15);
+  animation: fadeIn 0.8s ease;
+}
+
+/* 🔹 Title */
+.form-title {
+  text-align: center;
+  color: #00e6e6;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.form-subtitle {
+  text-align: center;
+  color: #9ee3ff;
+  margin-bottom: 30px;
+  font-size: 0.95rem;
+}
+
+/* 🔹 Input fields */
+.form-group {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  color: #b8e0e9;
+  font-weight: 500;
+}
+
+input[type="text"], textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: none;
+  outline: none;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #e0f7fa;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+input[type="text"]:focus, textarea:focus {
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 10px #00e6e6;
+}
+
+/* 🔹 Buttons */
+.form-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+}
+
+.btn-update, .btn-back {
+  flex: 1;
+  text-align: center;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+/* Update button */
+.btn-update {
+  background: linear-gradient(90deg, #00c6ff, #0072ff);
+  color: white;
+  margin-right: 10px;
+}
+.btn-update:hover {
+  background: linear-gradient(90deg, #00b0f0, #005ce6);
+  transform: translateY(-2px);
+}
+
+/* Back button */
+.btn-back {
+  background: linear-gradient(90deg, #475569, #1e293b);
+  color: #e2e8f0;
+}
+.btn-back:hover {
+  background: linear-gradient(90deg, #334155, #0f172a);
+  transform: translateY(-2px);
+}
+
+/* 🔹 Animations */
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+</style>
+{% endblock %}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Login</title>
+    <style>
+        body {
+            margin: 0;
+            background: linear-gradient(135deg, #0a0f24, #1b2746);
+            font-family: Arial;
+            color: #fff;
+        }
+
+        .login-box {
+            width: 350px;
+            margin: 100px auto;
+            background: #12172b;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 15px #00000080;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #4cc9f0;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: none;
+            background: #0d1224;
+            color: #fff;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            background: #4cc9f0;
+            color: #000;
+            font-size: 16px;
+            margin-top: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #3bb3d9;
+        }
+
+        .error {
+            color: #ff4d4d;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+<div class="login-box">
+    <h2>Admin Login</h2>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="username" placeholder="Admin Username" required>
+        <input type="password" name="password" placeholder="Password" required>
+
+        <button type="submit">Login</button>
+    </form>
+</div>
+</body>
+</html>
+

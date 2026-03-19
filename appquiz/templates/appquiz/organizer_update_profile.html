@@ -1,0 +1,30 @@
+{% extends "appquiz/base.html" %}
+{% block content %}
+
+<div class="form-container">
+    <h2>Update Profile</h2>
+
+    <!-- MESSAGE DISPLAY -->
+    {% if messages %}
+        {% for message in messages %}
+            <p style="color:red;">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        
+        <label>Username:</label>
+        <input type="text" name="username" value="{{ organizer.username }}" required>
+
+        <label>Email:</label>
+        <input type="email" name="email" value="{{ organizer.email }}" required>
+
+        <button type="submit" class="btn">Update</button>
+    </form>
+
+    <br>
+    <a href="{% url 'organizer_dashboard' %}" class="btn cancel">Back</a>
+</div>
+
+{% endblock %}

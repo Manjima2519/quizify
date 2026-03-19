@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #0a0f24;
+            font-family: Arial;
+            color: #fff;
+        }
+
+        .navbar {
+            background: #12172b;
+            padding: 15px 25px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #4cc9f0;
+            box-shadow: 0 4px 8px #00000080;
+        }
+
+        .container {
+            padding: 30px;
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: #12172b;
+            width: 280px;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #00000080;
+            text-align: center;
+        }
+
+        .number {
+            font-size: 45px;
+            font-weight: bold;
+            color: #4cc9f0;
+        }
+
+        a.btn {
+            display: block;
+            margin-top: 15px;
+            padding: 10px;
+            background: #4cc9f0;
+            color: #000;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        a.btn:hover {
+            background: #3bb3d9;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">Admin Dashboard</div>
+
+<div class="container">
+
+    <div class="card">
+       <div class="number">{{ users }}</div>
+       <p>Total Users</p>
+       <a class="btn" href="{% url 'manage_users' %}">Manage Users</a>
+    </div>
+
+    <div class="card">
+       <div class="number">{{ organizers }}</div>
+       <p>Total Organizers</p>
+       <a class="btn" href="{% url 'manage_organizers' %}">Manage Organizers</a>
+    </div>
+
+
+    <div class="card"> 
+        <div class="number">{{ quizzes }}</div>
+        <p>Total Quizzes</p>
+        <a class="btn" href="{% url 'admin_view_all_quizzes' %}">View Quizzes</a>
+    </div>
+
+     <div class="card">
+        <div class="number">{{ submissions }}</div>
+        <p>Total Submissions</p>
+        <a class="btn" href="{% url 'admin_view_submissions' %}">View Submissions</a>
+    </div> 
+
+</div>
+
+</body>
+</html>
+
+
+

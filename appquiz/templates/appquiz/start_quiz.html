@@ -1,0 +1,24 @@
+{% extends 'appquiz/base.html' %}
+{% block title %}{{ quiz.title }}{% endblock %}
+{% block content %}
+<h2>{{ quiz.title }}</h2>
+<p>{{ quiz.description }}</p>
+
+{% if questions %}
+  <ol>
+    {% for q in questions %}
+      <li>
+        <p>{{ q.question_text }}</p>
+        <ul>
+          {% for opt in q.options %}
+            <li>{{ opt }}</li>
+          {% endfor %}
+        </ul>
+      </li>
+    {% endfor %}
+  </ol>
+{% else %}
+  <p>No questions found for this quiz.</p>
+{% endif %}
+{% endblock %}
+

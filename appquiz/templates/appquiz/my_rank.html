@@ -1,0 +1,34 @@
+{% extends 'appquiz/base.html' %}
+{% block title %}My Rank{% endblock %}
+{% block content %}
+<div class="container text-light mt-5">
+  <div class="card bg-dark shadow-lg p-4 rounded-4">
+    <h3 class="text-info mb-3">🏆 {{ quiz.title }} - My Rank</h3>
+    {% if rank %}
+      <p><strong>Your Rank:</strong> <span class="text-warning">{{ rank }}</span></p>
+    {% else %}
+      <p>You have not attempted this quiz yet.</p>
+    {% endif %}
+    <hr class="border-light">
+    <h5 class="text-secondary">Leaderboard</h5>
+    <table class="table table-dark table-striped">
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>User</th>
+          <th>Score</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for entry in leaderboard %}
+        <tr {% if entry.user.username == user.username %}class="table-info"{% endif %}>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ entry.user.username }}</td>
+          <td>{{ entry.score }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

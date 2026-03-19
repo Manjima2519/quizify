@@ -1,0 +1,10 @@
+{% extends 'appquiz/base.html' %}
+{% block title %}Quiz Finished{% endblock %}
+{% block content %}
+<div class="quiz-container" style="padding:40px;">
+  <h2>Quiz Finished</h2>
+  <p>Your score: <strong>{{ score }}</strong></p><br><br>
+  <p><a href="{% url 'quiz_list' %}" class="btn btn-primary">Back to quizzes</a></p>
+</div>
+{% endblock %}
+

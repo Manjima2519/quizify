@@ -1,0 +1,34 @@
+{% extends 'appquiz/base.html' %}
+
+{% block title %}{{ quiz.title }}{% endblock %}
+
+{% block content %}
+<div class="quiz-detail-container">
+    <h2>{{ quiz.title }}</h2>
+    <p>{{ quiz.description }}</p>
+
+    {% if quiz.time_limit %}
+        <p><strong>Time Limit:</strong> {{ quiz.time_limit }} seconds</p>
+    {% endif %}
+
+    <div class="quiz-button-group" style="margin-top: 20px;">
+
+        {% if has_attempted %}
+            <p style="color:#ff5555; font-weight:600;">
+                ✔ You have already attempted this quiz.
+            </p>
+        {% else %}
+            <a href="{% url 'quiz_start' quiz.id %}" class="btn-primary">
+                Start Quiz
+            </a>
+        {% endif %}
+
+        <a href="{% url 'quiz_list' %}" class="btn-secondary">
+            Back to Quizzes
+        </a>
+
+    </div>
+</div>
+{% endblock %}
+
+

@@ -1,0 +1,42 @@
+{% extends 'appquiz/base.html' %}
+{% load static %}
+{% block title %}Add New Quiz{% endblock %}
+
+{% block content %}
+<header>
+    <h1>Add New Quiz</h1>
+</header>
+
+<div class="messages">
+    {% for message in messages %}
+        <div class="{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+</div>
+
+<section class="form-container">
+    <form method="POST" autocomplete="off">
+        {% csrf_token %}
+        <label for="title">Quiz Title</label>
+        <input type="text" id="title" name="title" placeholder="Enter quiz title" required>
+
+        <label for="description">Description</label>
+        <textarea id="description" name="description" rows="4" placeholder="Enter a short description"></textarea>
+
+        <label for="category">Category</label>
+        <input type="text" id="category" name="category" placeholder="e.g. Programming, GK, Science">
+
+        <label>Quiz Duration (in seconds)</label>
+        <input type="number" name="duration" min="10" value="60" required>
+
+        <button type="submit" class="btn">Create Quiz</button>
+        <a href="{% url 'organizer_dashboard' %}" class="btn" style="background:linear-gradient(90deg,#ff4444,#ff7777);color:white;">Cancel</a>
+    </form>
+</section>
+
+<footer>
+    &copy; 2025 Quizify | Designed by Manjima S
+</footer>
+{% endblock %}
+
+
+

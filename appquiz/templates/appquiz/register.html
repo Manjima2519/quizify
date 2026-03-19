@@ -1,0 +1,55 @@
+{% extends 'appquiz/base.html' %}
+{% load static %}
+
+{% block title %}User Register{% endblock %}
+{% block content %}
+<div class="auth-container">
+  <h3>User Register</h3>
+  <form method="POST">
+    {% csrf_token %}
+    
+    <label>Username</label>
+    <input type="text" name="username" required placeholder="Enter username">
+
+    <label>Email</label>
+    <input type="email" name="email" required placeholder="Enter email">
+
+    <label>Password</label>
+    <div class="password-wrapper">
+      <input type="password" id="password" name="password" required placeholder="Enter password">
+      <i class="bi bi-eye-fill toggle-eye" id="togglePassword"></i>
+    </div>
+
+    <label>Confirm Password</label>
+    <div class="password-wrapper">
+      <input type="password" id="confirmPassword" name="confirm_password" required placeholder="Confirm password">
+      <i class="bi bi-eye-fill toggle-eye" id="toggleConfirm"></i>
+    </div>
+
+    <button type="submit" class="btn-primary">Register</button>
+  </form>
+
+  <p style="text-align:center;margin-top:15px;">
+    Already have an account? <a href="{% url 'login' %}">Login here</a>
+  </p>
+</div>
+
+<!-- Minimal JS for eye toggle -->
+<script>
+  const pw = document.getElementById("password");
+  const eye = document.getElementById("togglePassword");
+  const cpw = document.getElementById("confirmPassword");
+  const ceye = document.getElementById("toggleConfirm");
+
+  eye.onclick = () => {
+    pw.type = pw.type === "password" ? "text" : "password";
+    eye.classList.toggle("bi-eye-slash-fill");
+  };
+
+  ceye.onclick = () => {
+    cpw.type = cpw.type === "password" ? "text" : "password";
+    ceye.classList.toggle("bi-eye-slash-fill");
+  };
+</script>
+{% endblock %}
+

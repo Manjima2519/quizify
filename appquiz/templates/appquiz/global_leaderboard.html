@@ -1,0 +1,58 @@
+{% extends 'appquiz/base.html' %}
+{% block title %}Global Leaderboard{% endblock %}
+{% block content %}
+<style>
+  table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+  }
+
+  th, td {
+      padding: 10px !important;
+      text-align: center;
+      vertical-align: middle;
+      white-space: nowrap;       /* Prevents text from merging */
+  }
+
+  th {
+      font-weight: 600;
+  }
+
+  td:nth-child(2) { width: 25%; } /* User */
+  td:nth-child(3) { width: 35%; } /* Quiz */
+  td:nth-child(4) { width: 10%; } /* Score */
+
+  /* Optional: Fix Bootstrap dark table not coloring correctly */
+  .table-dark tbody tr {
+      background-color: #1b2a33 !important;
+  }
+</style>
+
+<div class="container mt-5 text-light">
+  <div class="card bg-dark shadow-lg p-4 rounded-4">
+    <h3 class="text-center text-info mb-4"> Global Leaderboard</h3>
+    <table class="table table-dark table-striped">
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>User</th>
+          <th>Quiz</th>
+          <th>Score</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for entry in leaderboard %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ entry.user.username }}</td>
+          <td>{{ entry.quiz.title }}</td>
+          <td>{{ entry.score }}%</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+<a href="{% url 'user_dashboard' %}" class="btn">⬅ Back </a>
+{% endblock %}

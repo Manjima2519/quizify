@@ -1,0 +1,24 @@
+{% extends 'appquiz/base.html' %}
+{% block title %}Leaderboard - {{ quiz.title }}{% endblock %}
+{% block content %}
+
+<h2>🏆 Leaderboard for {{ quiz.title }}</h2>
+
+{% if leaderboard %}
+  <table border="1" cellpadding="8" cellspacing="0">
+    <tr><th>Rank</th><th>Username</th><th>Score</th><th>Date</th></tr>
+    {% for entry in leaderboard %}
+      <tr>
+        <td>{{ entry.rank }}</td>
+        <td>{{ entry.username }}</td>
+        <td>{{ entry.score }}%</td>
+        <td>{{ entry.date }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+{% else %}
+  <p>No leaderboard entries yet.</p>
+{% endif %}
+
+<a href="{% url 'user_dashboard' %}" class="btn">⬅ Back </a>
+{% endblock %}
